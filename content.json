@@ -1,0 +1,146 @@
+{
+  "brand": {
+    "name": "Intenceo",
+    "nameLower": "intenceo"
+  },
+  "meta": {
+    "title": "Intenceo — AI Engineering Studio · DevOps & MLOps",
+    "description": "Intenceo is a senior AI engineering studio. We design, ship, and operate production AI systems with measurable outcomes."
+  },
+  "hero": {
+    "eyebrow": "AI Engineering Studio · DevOps · MLOps",
+    "titleHtml": "Ship production AI <br><span class=\"em\">with reliability from day one</span> and <span class=\"grad-text\">measurable outcomes</span>.",
+    "subtitle": "Intenceo is a senior AI engineering studio that designs, ships, and operates end-to-end AI systems. We combine AI product work with DevOps and MLOps so what you launch is stable, observable, and ready to scale.",
+    "stats": [
+      { "value": "10+", "label": "AI systems shipped" },
+      { "value": "2 wk", "label": "Typical time to first production PR" },
+      { "value": "24/7", "label": "Observability and on-call readiness" },
+      { "value": "1 team", "label": "AI, DevOps, and MLOps in one engagement" }
+    ]
+  },
+  "compare": {
+    "usLabel": "Intenceo"
+  },
+  "services": {
+    "items": [
+      {
+        "num": "01 / AI ENGINEERING",
+        "title": "AI Product Engineering",
+        "description": "RAG systems, agent workflows, and LLM-backed applications designed for real production usage.",
+        "points": [
+          "Retrieval-augmented generation",
+          "Agent orchestration and guardrails",
+          "Evaluation harnesses and prompt lifecycle",
+          "Product-grade UI integration"
+        ]
+      },
+      {
+        "num": "02 / DEVOPS",
+        "title": "DevOps and Cloud",
+        "description": "CI/CD, infrastructure, and reliability practices that turn AI prototypes into dependable products.",
+        "points": [
+          "CI/CD workflows",
+          "Terraform, containers, and Kubernetes",
+          "AWS, GCP, or Azure deployment",
+          "Observability, alerts, and runbooks"
+        ]
+      },
+      {
+        "num": "03 / MLOPS",
+        "title": "MLOps and LLMOps",
+        "description": "Model and prompt operations with monitoring, rollback safety, and ongoing quality control.",
+        "points": [
+          "Model serving and scaling",
+          "Experiment tracking and model registry",
+          "Drift and quality monitoring",
+          "Cost and latency guardrails"
+        ]
+      }
+    ]
+  },
+  "journey": {
+    "steps": [
+      {
+        "stepLabel": "01 — Discover",
+        "badge": "Week 0",
+        "title": "Discover",
+        "description": "Align stakeholders, map constraints, and define success criteria before implementation starts.",
+        "points": ["Goal alignment", "Data and system audit", "Risk and compliance review", "Success metrics"]
+      },
+      {
+        "stepLabel": "02 — Architect",
+        "badge": "Week 1-2",
+        "title": "Architect",
+        "description": "Design model, data, infra, and delivery strategy with practical trade-offs and cost visibility.",
+        "points": ["System architecture", "Model/vendor selection", "Infra and cost planning", "Security blueprint"]
+      },
+      {
+        "stepLabel": "03 — Build",
+        "badge": "Week 2-8",
+        "title": "Build",
+        "description": "Iterative delivery in short sprints with weekly demos and continuously shippable milestones.",
+        "points": ["Sprint delivery", "Stakeholder demos", "Code reviews and evals", "Staging from day one"]
+      },
+      {
+        "stepLabel": "04 — Ship",
+        "badge": "Launch window",
+        "title": "Ship",
+        "description": "Production rollout with CI/CD, monitoring, and operational readiness built in.",
+        "points": ["IaC rollout", "Safe release strategy", "Logs, traces, and dashboards", "Runbooks and handover"]
+      },
+      {
+        "stepLabel": "05 — Operate and evolve",
+        "badge": "Month 3+",
+        "title": "Operate and evolve",
+        "description": "Continue improving quality, reliability, and product value from real user feedback.",
+        "points": ["SLO operations", "Drift monitoring", "Prompt/model iteration", "Feature evolution"]
+      }
+    ]
+  },
+  "portfolio": {
+    "items": [
+      {
+        "category": "Live · Synthetic data",
+        "title": "Synfiction.ai",
+        "description": "Synthetic data and scenario generation platform for rapid prototyping and testing.",
+        "tags": ["LLMs", "Data gen", "Next.js"],
+        "href": "https://synfiction.ai"
+      },
+      {
+        "category": "Live · Research automation",
+        "title": "UserGen.ai",
+        "description": "AI-generated synthetic users to pressure-test product and research decisions.",
+        "tags": ["Agents", "Research", "FastAPI"],
+        "href": "https://dev.usergen.ai"
+      },
+      {
+        "category": "01 · SaaS · Customer AI",
+        "title": "Multi-tenant AI support platform",
+        "description": "RAG-driven support assistants with tenant isolation and production observability.",
+        "tags": ["RAG", "Next.js", "Pinecone", "AWS"]
+      },
+      {
+        "category": "02 · HR Tech · MLOps",
+        "title": "AI hiring and screening assistant",
+        "description": "Resume parsing, ranking, and interview support with retraining and drift checks.",
+        "tags": ["NLP", "FastAPI", "MLflow", "CI/CD"]
+      },
+      {
+        "category": "03 · Analytics · Natural language",
+        "title": "AI business analytics layer",
+        "description": "Natural language querying and dashboard generation for non-technical teams.",
+        "tags": ["LLM-SQL", "Pandas", "Serverless"]
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Let's talk",
+    "titleHtml": "Your next AI build <span class=\"serif grad-text\">can start this week</span>.",
+    "description": "Tell us what you need to ship. We will quickly validate scope, risks, and a realistic path to production."
+  },
+  "footer": {
+    "description": "Intenceo is a senior AI engineering studio focused on shipping dependable AI systems end-to-end.",
+    "email": "hello@intenceo.com",
+    "copyright": "© Intenceo 2026 · Built with care."
+  }
+}
