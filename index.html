@@ -1091,7 +1091,6 @@ CONTACT (inline form)
         <div class="contact-actions contact-actions-inline">
           <button type="submit" class="btn btn-primary" id="inlineContactSubmitBtn">Send message <span class="arrow">→</span></button>
         </div>
-        <p class="contact-note" id="inlineContactNote">This form is a UI demo until email delivery is connected.</p>
       </form>
     </div>
   </div>
@@ -1130,6 +1129,18 @@ FOOTER
     </div>
   </div>
 </footer>
+
+<!-- POST to Google Apps Script via hidden form + iframe (avoids fetch/CORS with localhost) -->
+<iframe name="intenceoSheetTarget" id="intenceoSheetTarget" title="Contact submission" tabindex="-1"
+  style="position:absolute;width:0;height:0;border:0;clip:rect(0,0,0,0);overflow:hidden"></iframe>
+<form id="sheetProxyForm" method="POST" action="" target="intenceoSheetTarget"
+  accept-charset="UTF-8" hidden aria-hidden="true">
+  <input type="hidden" name="name" id="sheetProxyName" value="" autocomplete="off" />
+  <input type="hidden" name="email" id="sheetProxyEmail" value="" autocomplete="off" />
+  <input type="hidden" name="message" id="sheetProxyMessage" value="" autocomplete="off" />
+  <input type="hidden" name="environment" id="sheetProxyEnvironment" value="" autocomplete="off" />
+  <input type="hidden" name="secret" id="sheetProxySecret" value="" autocomplete="off" />
+</form>
 
 <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
 

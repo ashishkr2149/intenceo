@@ -1,5 +1,48 @@
 const CONTENT_PATH = "./content.json";
+const SITE_CONFIG_PATH = "./site-config.json";
 const DEFAULT_CALENDLY_URL = "https://calendly.com/gaikwadandrew";
+
+async function loadSiteConfig() {
+  try {
+    const response = await fetch(SITE_CONFIG_PATH, { cache: "no-store" });
+    if (!response.ok) return {};
+    const data = await response.json();
+    return data && typeof data === "object" ? data : {};
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Resolves environment label sent to the sheet: local | production | staging | preview | other
+ * - If site-config environment is not "auto", that value is used (normalized).
+ * - Otherwise hostname is matched against localHosts and productionHosts from config.
+ */
+function resolveRuntimeEnvironment(siteConfig) {
+  const cfg = siteConfig || {};
+  const explicit = String(cfg.environment || "auto").toLowerCase();
+  if (explicit === "local") return "local";
+  if (explicit === "production") return "production";
+  if (explicit === "staging") return "staging";
+  if (explicit === "preview") return "preview";
+
+  const host = (window.location.hostname || "").toLowerCase();
+  const locals = Array.isArray(cfg.localHosts) ? cfg.localHosts : ["localhost", "127.0.0.1"];
+  if (locals.some((h) => host === String(h).toLowerCase() || host.endsWith(".local"))) {
+    return "local";
+  }
+
+  const prod = Array.isArray(cfg.productionHosts)
+    ? cfg.productionHosts
+    : ["intenceo.com", "www.intenceo.com"];
+  if (prod.some((h) => host === String(h).toLowerCase())) {
+    return "production";
+  }
+
+  if (host.endsWith(".vercel.app")) return "preview";
+
+  return "other";
+}
 
 function qs(selector, root = document) {
   return root.querySelector(selector);
@@ -138,8 +181,6 @@ function renderFromContent(content) {
     if (msgLab && cs.messageLabel) msgLab.textContent = cs.messageLabel;
     const subBtn = qs("#inlineContactSubmitBtn");
     if (subBtn && cs.submitLabel) subBtn.innerHTML = `${cs.submitLabel} <span class="arrow">→</span>`;
-    const note = qs("#inlineContactNote");
-    if (note && cs.note) note.textContent = cs.note;
   }
 }
 
@@ -177,9 +218,22 @@ function setupCalendly() {
   });
 }
 
-function setupInlineContactForm(pushToast) {
+function setupInlineContactForm(pushToast, siteConfig, runtimeEnvironment) {
   const contactForm = qs("#inlineContactForm");
   const contactSubmitBtn = qs("#inlineContactSubmitBtn");
+  const proxyForm = qs("#sheetProxyForm");
+  const proxyName = qs("#sheetProxyName");
+  const proxyEmail = qs("#sheetProxyEmail");
+  const proxyMessage = qs("#sheetProxyMessage");
+  const proxyEnvironment = qs("#sheetProxyEnvironment");
+  const proxySecret = qs("#sheetProxySecret");
+  const cfg = siteConfig || {};
+  const endpoint = typeof cfg.appsScriptUrl === "string" ? cfg.appsScriptUrl.trim() : "";
+
+  if (proxyForm && endpoint) {
+    proxyForm.action = endpoint;
+    proxyForm.setAttribute("action", endpoint);
+  }
 
   function validateContactPayload(payload) {
     if (!payload.name || !payload.email || !payload.message) return "Please fill in name, email, and message.";
@@ -188,9 +242,11 @@ function setupInlineContactForm(pushToast) {
     return "";
   }
 
-  async function handleContactSubmit(e) {
+  function handleContactSubmit(e) {
     e.preventDefault();
-    if (!contactForm || !contactSubmitBtn) return;
+    if (!contactForm || !contactSubmitBtn || !proxyForm || !proxyName || !proxyEmail || !proxyMessage || !proxyEnvironment) {
+      return;
+    }
     const formData = new FormData(contactForm);
     const payload = {
       name: String(formData.get("name") || "").trim(),
@@ -204,18 +260,38 @@ function setupInlineContactForm(pushToast) {
       return;
     }
 
+    if (!endpoint) {
+      pushToast({
+        type: "error",
+        title: "Configuration needed",
+        message: "Add your Google Apps Script Web App URL to site-config.json as appsScriptUrl.",
+        timeout: 5500
+      });
+      return;
+    }
+
+    const secret = typeof cfg.formSecret === "string" ? cfg.formSecret.trim() : "";
+
+    proxyName.value = payload.name;
+    proxyEmail.value = payload.email;
+    proxyMessage.value = payload.message;
+    proxyEnvironment.value = runtimeEnvironment || "other";
+    proxySecret.value = secret;
+
     contactSubmitBtn.disabled = true;
     const originalText = contactSubmitBtn.innerHTML;
     contactSubmitBtn.textContent = "Sending...";
-    await new Promise((resolve) => setTimeout(resolve, 700));
+
+    proxyForm.submit();
 
     contactSubmitBtn.disabled = false;
     contactSubmitBtn.innerHTML = originalText;
     contactForm.reset();
+
     pushToast({
       type: "success",
-      title: "Thanks! Message received",
-      message: "UI demo successful. Email delivery can be plugged in next without changing this form flow.",
+      title: "Thanks — we received your message",
+      message: "We will get back to you shortly.",
       timeout: 4200
     });
   }
@@ -326,6 +402,9 @@ function setupSmoothAnchors() {
 }
 
 async function loadContentAndInit() {
+  const siteConfig = await loadSiteConfig();
+  const runtimeEnvironment = resolveRuntimeEnvironment(siteConfig);
+
   try {
     const response = await fetch(CONTENT_PATH);
     if (!response.ok) throw new Error(`content load failed: ${response.status}`);
@@ -341,7 +420,7 @@ async function loadContentAndInit() {
   setupReveal();
   setupJourney();
   setupCalendly();
-  setupInlineContactForm(pushToast);
+  setupInlineContactForm(pushToast, siteConfig, runtimeEnvironment);
   setupSmoothAnchors();
 }
 

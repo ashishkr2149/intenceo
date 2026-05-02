@@ -148,8 +148,7 @@
     "nameLabel": "Name",
     "emailLabel": "Email",
     "messageLabel": "What should we know?",
-    "submitLabel": "Send message",
-    "note": "This form is a UI demo until email delivery is connected."
+    "submitLabel": "Send message"
   },
   "footer": {
     "description": "Intenceo is a senior AI engineering studio focused on shipping dependable AI systems end-to-end.",

@@ -1,0 +1,7 @@
+{
+  "appsScriptUrl": "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec",
+  "formSecret": "",
+  "environment": "auto",
+  "productionHosts": ["intenceo.com", "www.intenceo.com"],
+  "localHosts": ["localhost", "127.0.0.1"]
+}
