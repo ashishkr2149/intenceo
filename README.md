@@ -1,20 +1,22 @@
 # Intenceo Landing Page
 
 Static landing page with:
+
 - branded Intenceo content
-- contact modal + toast notifications (UI-only mocked submit)
+- **Calendly popup** on “Book a call” buttons (URL in `content.json` under `calendly.url`)
+- **inline contact form** above the footer (mocked submit + toast until email is wired)
 - externalized editable content in `content.json`
 - rendering and behavior logic in `app.js`
 
 ## Project files
 
-- `AIStudio.html`: main page (current entry file)
+- `index.html`: main page
 - `content.json`: editable site copy and structured section data
 - `app.js`: content mapping + page interactions
 
 ## Local preview
 
-Open `AIStudio.html` directly in the browser, or serve the folder with any static server.
+Open `index.html` directly in the browser, or serve the folder with any static server.
 
 ## Vercel deployment (static)
 
@@ -32,10 +34,9 @@ Open `AIStudio.html` directly in the browser, or serve the folder with any stati
 
 ## Pre-launch checklist
 
-- Confirm no old brand strings (`Kainyx` / `kainyx`) remain.
-- Verify `content.json` loads and updates sections correctly.
-- Test modal open/close from all CTA buttons.
-- Submit modal form and confirm success toast appears.
+- Confirm `content.json` loads and updates sections correctly.
+- Click every **Book a call** control: Calendly popup opens (or new tab if widget JS blocked).
+- Submit the **inline contact** form and confirm success toast appears.
 - Validate all external links.
 
 ## Next phase (not implemented yet)

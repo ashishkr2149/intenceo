@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 
 <style>
 /* -------------------------------------------------------------
@@ -516,39 +518,21 @@ footer{
 .foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:26px;border-top:1px solid var(--line)}
 
 /* -------------------------------------------------------------
-   Contact modal + toast
+   Contact inline + toast
    ------------------------------------------------------------- */
-.contact-modal{
-  position:fixed;inset:0;z-index:120;display:none;
+.contact-section{
+  padding:100px 0 90px;
+  border-top:1px solid var(--line);
+  background:rgba(255,255,255,.015);
 }
-.contact-modal.open{display:block}
-.contact-backdrop{
-  position:absolute;inset:0;
-  background:rgba(5,3,10,.7);
-  backdrop-filter:blur(6px);
+.contact-section-inner{max-width:640px;margin:0 auto}
+.contact-section .contact-title{margin-top:20px}
+.contact-form-inline{margin-top:28px}
+.contact-inline-row2{display:grid;gap:14px}
+@media(min-width:720px){
+  .contact-inline-row2{grid-template-columns:1fr 1fr;gap:14px}
 }
-.contact-dialog{
-  position:relative;
-  width:min(620px, calc(100% - 32px));
-  margin:7vh auto 0;
-  border:1px solid var(--line-strong);
-  border-radius:22px;
-  background:linear-gradient(180deg, var(--surface), var(--bg-2));
-  box-shadow:var(--shadow);
-  padding:24px;
-}
-.contact-head{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
-  margin-bottom:18px;
-}
-.contact-head h3{margin:12px 0 0}
-.contact-close{
-  width:36px;height:36px;border-radius:50%;
-  border:1px solid var(--line-strong);
-  display:grid;place-items:center;
-  background:rgba(255,255,255,.03);
-}
-.contact-close:hover{background:rgba(255,255,255,.08)}
+.contact-actions-inline{justify-content:flex-start;margin-top:4px}
 .contact-form{display:grid;gap:14px}
 .field label{
   display:block;margin-bottom:6px;font-size:13px;
@@ -627,9 +611,10 @@ NAV
     <a href="#services">Services</a>
     <a href="#journey">Process</a>
     <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
   </div>
   <div class="nav-cta">
-    <button type="button" class="btn btn-primary js-open-contact">Book a call <span class="arrow">→</span></button>
+    <button type="button" class="btn btn-primary js-open-calendly" data-calendly-url="https://calendly.com/gaikwadandrew">Book a call <span class="arrow">→</span></button>
   </div>
 </nav>
 
@@ -651,7 +636,7 @@ HERO
     </p>
 
     <div class="hero-cta reveal d3">
-      <button type="button" class="btn btn-primary js-open-contact">Book an intro call <span class="arrow">→</span></button>
+      <button type="button" class="btn btn-primary js-open-calendly" data-calendly-url="https://calendly.com/gaikwadandrew">Book an intro call <span class="arrow">→</span></button>
       <a href="#work" class="btn btn-ghost">See our work</a>
     </div>
 
@@ -1073,7 +1058,41 @@ CTA
       <div class="eyebrow"><span class="dot"></span>Let's talk</div>
       <h2 style="margin-top:22px">Your next AI hire <span class="serif grad-text">is already a team</span>.</h2>
       <p>Tell us what you're trying to ship. Thirty-minute call, no deck, no pressure — we'll tell you honestly whether we're the right fit.</p>
-      <button type="button" class="btn btn-primary js-open-contact">Book a call <span class="arrow">→</span></button>
+      <button type="button" class="btn btn-primary js-open-calendly" data-calendly-url="https://calendly.com/gaikwadandrew">Book a call <span class="arrow">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+CONTACT (inline form)
+============================================================== -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-section-inner reveal">
+      <div class="eyebrow contact-section-eyebrow"><span class="dot"></span>Contact</div>
+      <h2 class="contact-title">Send us a message</h2>
+      <p class="lead contact-inline-lead">Share context on what you are building. We read every note.</p>
+
+      <form class="contact-form contact-form-inline" id="inlineContactForm" novalidate>
+        <div class="contact-inline-row2">
+          <div class="field">
+            <label for="inlineContactName">Name</label>
+            <input id="inlineContactName" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="inlineContactEmail">Email</label>
+            <input id="inlineContactEmail" name="email" type="email" autocomplete="email" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="inlineContactMessage">What should we know?</label>
+          <textarea id="inlineContactMessage" name="message" required></textarea>
+        </div>
+        <div class="contact-actions contact-actions-inline">
+          <button type="submit" class="btn btn-primary" id="inlineContactSubmitBtn">Send message <span class="arrow">→</span></button>
+        </div>
+        <p class="contact-note" id="inlineContactNote">This form is a UI demo until email delivery is connected.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -1102,7 +1121,7 @@ FOOTER
       <div class="foot-col">
         <h5>Contact</h5>
         <a href="mailto:hello@intenceo.com">hello@intenceo.com</a>
-        <button type="button" class="btn btn-ghost js-open-contact">Book a call</button>
+        <button type="button" class="btn btn-ghost js-open-calendly" data-calendly-url="https://calendly.com/gaikwadandrew">Book a call</button>
       </div>
     </div>
     <div class="foot-bottom">
@@ -1111,39 +1130,6 @@ FOOTER
     </div>
   </div>
 </footer>
-
-<div class="contact-modal" id="contactModal" aria-hidden="true">
-  <div class="contact-backdrop js-close-contact"></div>
-  <div class="contact-dialog" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
-    <div class="contact-head">
-      <div>
-        <div class="eyebrow"><span class="dot"></span>Contact</div>
-        <h3 id="contactTitle">Tell us what you want to build</h3>
-      </div>
-      <button type="button" class="contact-close js-close-contact" aria-label="Close contact form">✕</button>
-    </div>
-
-    <form class="contact-form" id="contactForm" novalidate>
-      <div class="field">
-        <label for="contactName">Name</label>
-        <input id="contactName" name="name" type="text" autocomplete="name" required />
-      </div>
-      <div class="field">
-        <label for="contactEmail">Email</label>
-        <input id="contactEmail" name="email" type="email" autocomplete="email" required />
-      </div>
-      <div class="field">
-        <label for="contactMessage">What should we contact you about?</label>
-        <textarea id="contactMessage" name="message" required></textarea>
-      </div>
-      <div class="contact-actions">
-        <button type="button" class="btn btn-ghost js-close-contact">Cancel</button>
-        <button type="submit" class="btn btn-primary" id="contactSubmitBtn">Send message <span class="arrow">→</span></button>
-      </div>
-      <!-- <p class="contact-note">This is currently a UI demo. Submission shows a success message and does not send email yet.</p> -->
-    </form>
-  </div>
-</div>
 
 <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
 

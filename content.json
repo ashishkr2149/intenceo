@@ -138,6 +138,19 @@
     "titleHtml": "Your next AI build <span class=\"serif grad-text\">can start this week</span>.",
     "description": "Tell us what you need to ship. We will quickly validate scope, risks, and a realistic path to production."
   },
+  "calendly": {
+    "url": "https://calendly.com/gaikwadandrew"
+  },
+  "contactSection": {
+    "eyebrow": "Contact",
+    "titleHtml": "Send us a <span class=\"serif grad-text\">message</span>",
+    "lead": "Prefer async email over scheduling? Tell us what you are building and we will follow up.",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "messageLabel": "What should we know?",
+    "submitLabel": "Send message",
+    "note": "This form is a UI demo until email delivery is connected."
+  },
   "footer": {
     "description": "Intenceo is a senior AI engineering studio focused on shipping dependable AI systems end-to-end.",
     "email": "hello@intenceo.com",

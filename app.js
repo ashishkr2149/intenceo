@@ -1,4 +1,5 @@
 const CONTENT_PATH = "./content.json";
+const DEFAULT_CALENDLY_URL = "https://calendly.com/gaikwadandrew";
 
 function qs(selector, root = document) {
   return root.querySelector(selector);
@@ -116,6 +117,110 @@ function renderFromContent(content) {
     email.textContent = content.footer.email;
     email.href = `mailto:${content.footer.email}`;
   }
+
+  if (content.calendly?.url) {
+    qsa(".js-open-calendly").forEach((btn) => btn.setAttribute("data-calendly-url", content.calendly.url));
+  }
+
+  const cs = content.contactSection;
+  const contactRoot = qs("#contact");
+  if (cs && contactRoot) {
+    const eb = contactRoot.querySelector(".contact-section-eyebrow");
+    if (eb) eb.innerHTML = `<span class="dot"></span>${cs.eyebrow || "Contact"}`;
+    const titleEl = contactRoot.querySelector(".contact-title");
+    if (titleEl && cs.titleHtml) titleEl.innerHTML = cs.titleHtml;
+    setText("#contact .contact-inline-lead", cs.lead);
+    const nameLab = qs('label[for="inlineContactName"]');
+    const emailLab = qs('label[for="inlineContactEmail"]');
+    const msgLab = qs('label[for="inlineContactMessage"]');
+    if (nameLab && cs.nameLabel) nameLab.textContent = cs.nameLabel;
+    if (emailLab && cs.emailLabel) emailLab.textContent = cs.emailLabel;
+    if (msgLab && cs.messageLabel) msgLab.textContent = cs.messageLabel;
+    const subBtn = qs("#inlineContactSubmitBtn");
+    if (subBtn && cs.submitLabel) subBtn.innerHTML = `${cs.submitLabel} <span class="arrow">→</span>`;
+    const note = qs("#inlineContactNote");
+    if (note && cs.note) note.textContent = cs.note;
+  }
+}
+
+function createPushToast(toastStackEl) {
+  return function pushToast({ type = "info", title = "Notice", message = "", timeout = 3600 }) {
+    if (!toastStackEl) return;
+    const toast = document.createElement("article");
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+      <div>
+        <p class="toast-title">${title}</p>
+        <p class="toast-body">${message}</p>
+      </div>
+      <button type="button" class="toast-close" aria-label="Dismiss notification">✕</button>
+    `;
+    const closeBtn = toast.querySelector(".toast-close");
+    const removeToast = () => toast.remove();
+    closeBtn.addEventListener("click", removeToast);
+    toastStackEl.appendChild(toast);
+    if (timeout > 0) window.setTimeout(removeToast, timeout);
+  };
+}
+
+function setupCalendly() {
+  function openCalendly(triggerEl) {
+    const url = triggerEl?.getAttribute("data-calendly-url") || DEFAULT_CALENDLY_URL;
+    if (window.Calendly && typeof window.Calendly.initPopupWidget === "function") {
+      window.Calendly.initPopupWidget({ url });
+    } else {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  }
+  qsa(".js-open-calendly").forEach((btn) => {
+    btn.addEventListener("click", () => openCalendly(btn));
+  });
+}
+
+function setupInlineContactForm(pushToast) {
+  const contactForm = qs("#inlineContactForm");
+  const contactSubmitBtn = qs("#inlineContactSubmitBtn");
+
+  function validateContactPayload(payload) {
+    if (!payload.name || !payload.email || !payload.message) return "Please fill in name, email, and message.";
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
+    if (!isValidEmail) return "Please enter a valid email address.";
+    return "";
+  }
+
+  async function handleContactSubmit(e) {
+    e.preventDefault();
+    if (!contactForm || !contactSubmitBtn) return;
+    const formData = new FormData(contactForm);
+    const payload = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      message: String(formData.get("message") || "").trim()
+    };
+
+    const validationError = validateContactPayload(payload);
+    if (validationError) {
+      pushToast({ type: "error", title: "Missing details", message: validationError, timeout: 4200 });
+      return;
+    }
+
+    contactSubmitBtn.disabled = true;
+    const originalText = contactSubmitBtn.innerHTML;
+    contactSubmitBtn.textContent = "Sending...";
+    await new Promise((resolve) => setTimeout(resolve, 700));
+
+    contactSubmitBtn.disabled = false;
+    contactSubmitBtn.innerHTML = originalText;
+    contactForm.reset();
+    pushToast({
+      type: "success",
+      title: "Thanks! Message received",
+      message: "UI demo successful. Email delivery can be plugged in next without changing this form flow.",
+      timeout: 4200
+    });
+  }
+
+  if (contactForm) contactForm.addEventListener("submit", handleContactSubmit);
 }
 
 function setupNav() {
@@ -206,121 +311,6 @@ function setupJourney() {
   updateJourney();
 }
 
-function setupContactModal() {
-  const contactModal = qs("#contactModal");
-  const contactForm = qs("#contactForm");
-  const contactSubmitBtn = qs("#contactSubmitBtn");
-  const toastStack = qs("#toastStack");
-  const openContactTriggers = qsa(".js-open-contact");
-  const closeContactTriggers = qsa(".js-close-contact");
-  const focusableQuery = 'button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])';
-  let lastFocusedElement = null;
-
-  function pushToast({ type = "info", title = "Notice", message = "", timeout = 3600 }) {
-    if (!toastStack) return;
-    const toast = document.createElement("article");
-    toast.className = `toast ${type}`;
-    toast.innerHTML = `
-      <div>
-        <p class="toast-title">${title}</p>
-        <p class="toast-body">${message}</p>
-      </div>
-      <button type="button" class="toast-close" aria-label="Dismiss notification">✕</button>
-    `;
-    const closeBtn = toast.querySelector(".toast-close");
-    const removeToast = () => toast.remove();
-    closeBtn.addEventListener("click", removeToast);
-    toastStack.appendChild(toast);
-    if (timeout > 0) window.setTimeout(removeToast, timeout);
-  }
-
-  function openContactModal() {
-    if (!contactModal) return;
-    lastFocusedElement = document.activeElement;
-    contactModal.classList.add("open");
-    contactModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    const firstInput = contactModal.querySelector("input, textarea");
-    if (firstInput) firstInput.focus();
-  }
-
-  function closeContactModal() {
-    if (!contactModal) return;
-    contactModal.classList.remove("open");
-    contactModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-      lastFocusedElement.focus();
-    }
-  }
-
-  function trapFocusInModal(e) {
-    if (!contactModal || !contactModal.classList.contains("open")) return;
-    if (e.key === "Escape") {
-      e.preventDefault();
-      closeContactModal();
-      return;
-    }
-    if (e.key !== "Tab") return;
-    const focusables = qsa(focusableQuery, contactModal).filter((el) => !el.disabled);
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-
-  function validateContactPayload(payload) {
-    if (!payload.name || !payload.email || !payload.message) return "Please fill in name, email, and message.";
-    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
-    if (!isValidEmail) return "Please enter a valid email address.";
-    return "";
-  }
-
-  async function handleContactSubmit(e) {
-    e.preventDefault();
-    if (!contactForm || !contactSubmitBtn) return;
-    const formData = new FormData(contactForm);
-    const payload = {
-      name: String(formData.get("name") || "").trim(),
-      email: String(formData.get("email") || "").trim(),
-      message: String(formData.get("message") || "").trim()
-    };
-
-    const validationError = validateContactPayload(payload);
-    if (validationError) {
-      pushToast({ type: "error", title: "Missing details", message: validationError, timeout: 4200 });
-      return;
-    }
-
-    contactSubmitBtn.disabled = true;
-    const originalText = contactSubmitBtn.innerHTML;
-    contactSubmitBtn.textContent = "Sending...";
-    await new Promise((resolve) => setTimeout(resolve, 700));
-
-    contactSubmitBtn.disabled = false;
-    contactSubmitBtn.innerHTML = originalText;
-    contactForm.reset();
-    closeContactModal();
-    pushToast({
-      type: "success",
-      title: "Thanks! Message received",
-      message: "UI demo successful. Email delivery can be plugged in next without changing this form flow.",
-      timeout: 4200
-    });
-  }
-
-  openContactTriggers.forEach((btn) => btn.addEventListener("click", openContactModal));
-  closeContactTriggers.forEach((btn) => btn.addEventListener("click", closeContactModal));
-  document.addEventListener("keydown", trapFocusInModal);
-  if (contactForm) contactForm.addEventListener("submit", handleContactSubmit);
-}
-
 function setupSmoothAnchors() {
   qsa('a[href^="#"]').forEach((a) => {
     a.addEventListener("click", (e) => {
@@ -345,10 +335,13 @@ async function loadContentAndInit() {
     console.warn("Using fallback inline content.", err);
   }
 
+  const pushToast = createPushToast(qs("#toastStack"));
+
   setupNav();
   setupReveal();
   setupJourney();
-  setupContactModal();
+  setupCalendly();
+  setupInlineContactForm(pushToast);
   setupSmoothAnchors();
 }
 
