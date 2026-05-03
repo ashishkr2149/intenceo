@@ -5,17 +5,17 @@
   },
   "meta": {
     "title": "Intenceo — AI Engineering Studio · DevOps & MLOps",
-    "description": "Intenceo is a senior AI engineering studio. We design, ship, and operate production AI systems with measurable outcomes."
+    "description": "Small team that builds AI products, wires the infra, and sticks around for what breaks at 2 a.m. Based on shipping experience, not buzzwords."
   },
   "hero": {
-    "eyebrow": "AI Engineering Studio · DevOps · MLOps",
-    "titleHtml": "Ship production AI <br><span class=\"em\">with reliability from day one</span> and <span class=\"grad-text\">measurable outcomes</span>.",
-    "subtitle": "Intenceo is a senior AI engineering studio that designs, ships, and operates end-to-end AI systems. We combine AI product work with DevOps and MLOps so what you launch is stable, observable, and ready to scale.",
+    "eyebrow": "AI engineering · DevOps · MLOps",
+    "titleHtml": "Ship AI <br><span class=\"em\">that survives real traffic</span> — <span class=\"grad-text\">not just the demo</span>.",
+    "subtitle": "We're the people who design the feature, commit the Terraform, and read the pager when a model drifts. AI work, release pipelines, and enough monitoring that you're not flying blind.",
     "stats": [
-      { "value": "10+", "label": "AI systems shipped" },
-      { "value": "2 wk", "label": "Typical time to first production PR" },
-      { "value": "24/7", "label": "Observability and on-call readiness" },
-      { "value": "1 team", "label": "AI, DevOps, and MLOps in one engagement" }
+      { "value": "10+", "label": "Systems we took to prod" },
+      { "value": "2 wk", "label": "Roughly when first code lands" },
+      { "value": "24/7", "label": "Someone on-call when it matters" },
+      { "value": "1 team", "label": "Same folks for app and ops" }
     ]
   },
   "compare": {
@@ -26,34 +26,34 @@
       {
         "num": "01 / AI ENGINEERING",
         "title": "AI Product Engineering",
-        "description": "RAG systems, agent workflows, and LLM-backed applications designed for real production usage.",
+        "description": "RAG, agents, and LLM features wired into real UIs — not a notebook that dies on deploy.",
         "points": [
-          "Retrieval-augmented generation",
-          "Agent orchestration and guardrails",
-          "Evaluation harnesses and prompt lifecycle",
-          "Product-grade UI integration"
+          "Retrieval you can tune when answers go stale",
+          "Agents with guardrails that actually get reviewed",
+          "Evals and prompt changes tracked like code",
+          "Front-end hooks your users can click"
         ]
       },
       {
         "num": "02 / DEVOPS",
         "title": "DevOps and Cloud",
-        "description": "CI/CD, infrastructure, and reliability practices that turn AI prototypes into dependable products.",
+        "description": "Pipelines and infra so deploys are boring on purpose. Fewer hand-rolled servers, more Git tags that mean something.",
         "points": [
-          "CI/CD workflows",
-          "Terraform, containers, and Kubernetes",
-          "AWS, GCP, or Azure deployment",
-          "Observability, alerts, and runbooks"
+          "CI that runs the tests you meant to run",
+          "Terraform / K8s / containers — pick what fits",
+          "AWS, GCP, or Azure — we don't pick favorites",
+          "Dashboards, alerts, and runbooks people open"
         ]
       },
       {
         "num": "03 / MLOPS",
         "title": "MLOps and LLMOps",
-        "description": "Model and prompt operations with monitoring, rollback safety, and ongoing quality control.",
+        "description": "Models and prompts treated like software: versioned, watched, and rolled back when quality slips.",
         "points": [
-          "Model serving and scaling",
-          "Experiment tracking and model registry",
-          "Drift and quality monitoring",
-          "Cost and latency guardrails"
+          "Serving that scales without surprises",
+          "Experiments and artifacts you can diff",
+          "Drift checks before users notice first",
+          "Latency and bill caps you set upfront"
         ]
       }
     ]
@@ -64,36 +64,61 @@
         "stepLabel": "01 — Discover",
         "badge": "Week 0",
         "title": "Discover",
-        "description": "Align stakeholders, map constraints, and define success criteria before implementation starts.",
-        "points": ["Goal alignment", "Data and system audit", "Risk and compliance review", "Success metrics"]
+        "description": "We talk to the people who'll live with the system, skim your data reality, and agree what “good” looks like before anyone writes a migration.",
+        "points": [
+          "Goals everyone can repeat",
+          "Honest look at data + stack",
+          "Compliance call-outs early",
+          "Numbers we'll judge success on"
+        ]
       },
       {
         "stepLabel": "02 — Architect",
-        "badge": "Week 1-2",
+        "badge": "Week 1–2",
         "title": "Architect",
-        "description": "Design model, data, infra, and delivery strategy with practical trade-offs and cost visibility.",
-        "points": ["System architecture", "Model/vendor selection", "Infra and cost planning", "Security blueprint"]
+        "description": "A concrete picture: which models, which paths, what runs where, and roughly what it costs per month. No architecture astronaut slides.",
+        "points": [
+          "Boxes and arrows that match the repo",
+          "Vendor picks with a short why",
+          "Infra + rough monthly burn",
+          "Security basics spelled out"
+        ]
       },
       {
         "stepLabel": "03 — Build",
-        "badge": "Week 2-8",
+        "badge": "Week 2–8",
         "title": "Build",
-        "description": "Iterative delivery in short sprints with weekly demos and continuously shippable milestones.",
-        "points": ["Sprint delivery", "Stakeholder demos", "Code reviews and evals", "Staging from day one"]
+        "description": "Short loops: working software every week, demos you can invite a stakeholder to, and staging that isn't your laptop.",
+        "points": [
+          "Sprints with something shippable",
+          "Demos that show real behavior",
+          "Reviews on model changes too",
+          "Staging env from early days"
+        ]
       },
       {
         "stepLabel": "04 — Ship",
         "badge": "Launch window",
         "title": "Ship",
-        "description": "Production rollout with CI/CD, monitoring, and operational readiness built in.",
-        "points": ["IaC rollout", "Safe release strategy", "Logs, traces, and dashboards", "Runbooks and handover"]
+        "description": "Cutover with a rollback story, monitors that fire on the right things, and a handoff your team can own.",
+        "points": [
+          "Infra applied from the same repo",
+          "Releases that don't require heroics",
+          "Logs + traces you can search",
+          "Runbooks + who's holding the pager"
+        ]
       },
       {
         "stepLabel": "05 — Operate and evolve",
         "badge": "Month 3+",
         "title": "Operate and evolve",
-        "description": "Continue improving quality, reliability, and product value from real user feedback.",
-        "points": ["SLO operations", "Drift monitoring", "Prompt/model iteration", "Feature evolution"]
+        "description": "After launch we watch behavior, trim cost, fix prompts, and add features when the data says so — not when the roadmap fairy visits.",
+        "points": [
+          "Error budgets and honest SLOs",
+          "Catch drift before it embarrasses you",
+          "Iterate prompts/models with receipts",
+          "Product tweaks grounded in usage"
+        ]
       }
     ]
   },
@@ -102,41 +127,95 @@
       {
         "category": "Live · Synthetic data",
         "title": "Synfiction.ai",
-        "description": "Synthetic data and scenario generation platform for rapid prototyping and testing.",
+        "description": "Generate synthetic scenarios and datasets when you can't use production rows — good enough to break things safely before users do.",
         "tags": ["LLMs", "Data gen", "Next.js"],
         "href": "https://synfiction.ai"
       },
       {
         "category": "Live · Research automation",
         "title": "UserGen.ai",
-        "description": "AI-generated synthetic users to pressure-test product and research decisions.",
+        "description": "Synthetic personas for research and QA — stress-test flows and copy before you ship to real people.",
         "tags": ["Agents", "Research", "FastAPI"],
         "href": "https://dev.usergen.ai"
       },
       {
-        "category": "01 · SaaS · Customer AI",
+        "category": "Automation · Agents",
+        "title": "OpenClaw",
+        "description": "Internal automation that chains APIs and agent steps — retries, branching, and alerts when a step fails so nobody finds out from a customer.",
+        "tags": ["Python", "Agents", "APIs"]
+      },
+      {
+        "category": "Messaging · LLM",
+        "title": "Hermes bot",
+        "description": "Conversational bot for routing questions, calling tools, and posting outcomes into the channels your team already watches.",
+        "tags": ["Bots", "LLM", "Webhooks"]
+      },
+      {
+        "category": "SaaS · Customer AI",
         "title": "Multi-tenant AI support platform",
-        "description": "RAG-driven support assistants with tenant isolation and production observability.",
+        "description": "Per-tenant assistants over your own docs — isolated data, same product, enough telemetry to see who's bleeding tokens.",
         "tags": ["RAG", "Next.js", "Pinecone", "AWS"]
       },
       {
-        "category": "02 · HR Tech · MLOps",
+        "category": "HR Tech · MLOps",
         "title": "AI hiring and screening assistant",
-        "description": "Resume parsing, ranking, and interview support with retraining and drift checks.",
+        "description": "Parse resumes, rank without theater, and rerun checks when the model version changes — drift included.",
         "tags": ["NLP", "FastAPI", "MLflow", "CI/CD"]
       },
       {
-        "category": "03 · Analytics · Natural language",
+        "category": "Analytics · Natural language",
         "title": "AI business analytics layer",
-        "description": "Natural language querying and dashboard generation for non-technical teams.",
+        "description": "Ask in plain language, get SQL-shaped answers and charts — built for people who won't learn your warehouse schema.",
         "tags": ["LLM-SQL", "Pandas", "Serverless"]
+      },
+      {
+        "category": "Automation · Event-driven",
+        "title": "Workflow automation platform",
+        "description": "Visual builder for when-this-then-that, with AI steps in the flow, workers that retry instead of giving up, and enough throughput for noisy event streams.",
+        "tags": ["Node.js", "BullMQ", "Redis"]
+      },
+      {
+        "category": "Fintech · Document AI",
+        "title": "Intelligent invoice and expense system",
+        "description": "OCR plus LLM cleanup on receipts and invoices, categories that hold, tax-friendly exports — batch runs so your API bill doesn't spiral.",
+        "tags": ["OCR", "LLM", "Next.js"]
+      },
+      {
+        "category": "Knowledge · LLMOps",
+        "title": "AI personal knowledge system",
+        "description": "Ingest notes, PDFs, and pages; search by meaning; chat with context. Prompts versioned, evals when answers go sideways.",
+        "tags": ["LangChain", "FAISS", "Evals"]
+      },
+      {
+        "category": "E-commerce · Personalization",
+        "title": "AI e-commerce personalization",
+        "description": "Blended recommender, near-real-time behavior, and A/B wiring so you can tell if a change actually moved revenue.",
+        "tags": ["RecSys", "Real-time", "CDN"]
+      },
+      {
+        "category": "Platform · DevOps",
+        "title": "AI deployment and DevOps platform",
+        "description": "Git-based deploys, containers, model endpoints, and dashboards for cost and health — dev, staging, prod without three different stories.",
+        "tags": ["Kubernetes", "Docker", "Observability"]
+      },
+      {
+        "category": "Agents · Revenue ops",
+        "title": "Autonomous sales and lead gen agent",
+        "description": "Digs up prospects, qualifies, drafts outreach, syncs to CRM — with human approval on the bits that can embarrass you.",
+        "tags": ["Agents", "LLM", "CRM"]
+      },
+      {
+        "category": "Agents · AgentOps",
+        "title": "AI operations agent (AgentOps)",
+        "description": "Inbox triage, calendar nudges, approved SaaS actions — permission boundaries and logs when it does something worth questioning.",
+        "tags": ["AgentOps", "Slack", "Cloud"]
       }
     ]
   },
   "cta": {
     "eyebrow": "Let's talk",
-    "titleHtml": "Your next AI build <span class=\"serif grad-text\">can start this week</span>.",
-    "description": "Tell us what you need to ship. We will quickly validate scope, risks, and a realistic path to production."
+    "titleHtml": "Tell us what you're <span class=\"serif grad-text\">trying to ship</span>.",
+    "description": "We'll reply with a blunt take on scope, risks, and whether we're the right fit — usually within a couple of days."
   },
   "calendly": {
     "url": "https://calendly.com/gaikwadandrew"
@@ -144,14 +223,14 @@
   "contactSection": {
     "eyebrow": "Contact",
     "titleHtml": "Send us a <span class=\"serif grad-text\">message</span>",
-    "lead": "Prefer async email over scheduling? Tell us what you are building and we will follow up.",
+    "lead": "Rather write than book a slot? Drop a note — we'll read it properly.",
     "nameLabel": "Name",
     "emailLabel": "Email",
     "messageLabel": "What should we know?",
     "submitLabel": "Send message"
   },
   "footer": {
-    "description": "Intenceo is a senior AI engineering studio focused on shipping dependable AI systems end-to-end.",
+    "description": "Small studio: AI features, infra, and the on-call habits that keep them running.",
     "email": "hello@intenceo.com",
     "copyright": "© Intenceo 2026 · Built with care."
   }
