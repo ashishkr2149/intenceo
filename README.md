@@ -17,6 +17,13 @@ Static landing page with:
 - `site-config.example.json` — template
 - `apps-script/Code.gs` — reference script for the Google Apps Script project (deploy as Web app)
 
+## Theme (light default; dark is opt-in)
+
+The site **always** uses the **light** palette unless you enable the legacy dark theme.
+
+- **Dark mode:** add **`data-theme="dark"`** on the `<html>` element, or open the site with **`?theme=dark`** (handled by a small inline script in `index.html`). Use **`?theme=light`** to force light if you had used the query param before.
+- Dark tokens live under **`html[data-theme="dark"]`** in `index.html`; the OS appearance setting is **not** used.
+
 ## Contact form → Google Sheet
 
 1. Create or open your Apps Script project and paste / sync logic from `apps-script/Code.gs` (update `SPREADSHEET_ID`, `SHEET_NAME`, optional `FORM_SECRET`).
